@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Validation using API
+        </title>
+    </head>
+    <body>
+        
+        <p id="validationResult"></p> 
+        <script>
+            async function validateEmail(email) {
+                const response = await fetch(`https://api.example.com/validate?email=${email}`);
+                const data = await response.json();
+                return data.isValid;
+            }
+
+            // Example usage:
+            const emailToValidate = "test@example.com";
+            validateEmail(emailToValidate).then(isValid => {
+                document.getElementById("validationResult").innerHTML = 
+                    `The email address ${emailToValidate} is ` + (isValid ? "valid." : "invalid.");
+            });
+              document.getElementById("validationResult").innerHTML = "Validating...";
+        </script>
+    </body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            FORM VALIDATION
+        </title>
+    </head>
+    <body>
+        <h1>
+
+            Form Validation Example
+        </h1>
+        <form id="myForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <br><br>
+            <label for="phonenumber">Phone Number:</label>
+            <input type="tel" id="phonenumber" name="phonenumber" required>
+            <br><br>
+            <label for="age">Age:</label>
+            <input type="tel" id="age" name="age" required>
+            <br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <br><br>
+            <input type="submit" value="Submit">
+        </form>
+        <p id="formResult"></p> 
+        <script>
+            document.getElementById("myForm").addEventListener("submit", function(event) {
+                event.preventDefault(); // Prevent form submission
+
+                const username = document.getElementById("username").value;
+                const email = document.getElementById("email").value;
+                let messages = [];
+
+                // Validate username
+                if (username.length < 3) {
+                    messages.push("Username must be at least 3 characters long.");
+                }
+
+                // Validate email format
+                const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+                if (!email.match(emailPattern)) {
+                    messages.push("Please enter a valid email address.");
+                }
+
+                const phoneNumber = document.getElementById("phonenumber").value;
+                const phonePattern = /^[0-9]{10}$/;
+                if (!phoneNumber.match(phonePattern)) {
+                    messages.push("Please enter a valid 10-digit phone number.");
+                }
+
+                const age = document.getElementById("age").value;
+                if (isNaN(age) || age < 1 || age > 120) {
+                    messages.push("Please enter a valid age between 1 and 120.");
+                }
+
+                const password = document.getElementById("password").value;
+                if (password.length < 6) {
+                    messages.push("Password must be at least 6 characters long.");
+                }
+
+                // Display validation results
+                if (messages.length > 0) {
+                    document.getElementById("formResult").innerHTML = messages.join("<br>");
+                } else {
+                    document.getElementById("formResult").innerHTML = "Form submitted successfully!";
+                }
+            });
+        </script>
+        </body>
+</html>
